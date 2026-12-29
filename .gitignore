@@ -227,6 +227,3 @@ account_data.py
 
 # Профиль Chrome с cookies сессии
 gv_chrome_profile/
-
-# Данные мониторинга (убери, если хочешь публиковать таблицу)
-discharges.csv
