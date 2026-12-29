@@ -9,6 +9,7 @@ import csv
 import os
 import time
 from datetime import datetime
+from pathlib import Path
 
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
@@ -30,13 +31,20 @@ except ImportError:
     PASSWORD = ""
     print("account_data.py не найден — будет предложен ручной вход.")
 
+try:
+    BASE_DIR = Path(__file__).resolve().parent
+except NameError:
+    BASE_DIR = Path.cwd()
+
 URL = "https://godville.net/news"      # газета
 LOGIN_URL = "https://godville.net/login"
 POLL_INTERVAL = 1.0     # как часто читаем DOM, сек
 NICK_WAIT = 10          # сколько секунд ждём ник после падения заряда
 DEDUP_WINDOW = 8        # окно склейки "сообщение" и "падение" одного разряда
-CSV_PATH = "discharges.csv"
-PROFILE_DIR = os.path.abspath("gv_chrome_profile")
+DATA_DIR = BASE_DIR / "data"
+DATA_DIR.mkdir(exist_ok=True)
+CSV_PATH = DATA_DIR / "discharges.csv"
+PROFILE_DIR = str(DATA_DIR / "gv_chrome_profile") 
 FIELDS = ["время", "бог", "заряд до разряда, %"]
 
 
