@@ -10,7 +10,6 @@ import os
 import time
 from datetime import datetime
 from pathlib import Path
-
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.common.by import By
@@ -41,10 +40,8 @@ LOGIN_URL = "https://godville.net/login"
 POLL_INTERVAL = 1.0     # как часто читаем DOM, сек
 NICK_WAIT = 10          # сколько секунд ждём ник после падения заряда
 DEDUP_WINDOW = 8        # окно склейки "сообщение" и "падение" одного разряда
-DATA_DIR = BASE_DIR / "data"
-DATA_DIR.mkdir(exist_ok=True)
-CSV_PATH = DATA_DIR / "discharges.csv"
-PROFILE_DIR = str(DATA_DIR / "gv_chrome_profile") 
+CSV_PATH = BASE_DIR / "discharges.csv"
+PROFILE_DIR = str(BASE_DIR / "gv_chrome_profile") 
 FIELDS = ["время", "бог", "заряд до разряда, %"]
 
 
